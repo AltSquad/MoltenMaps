@@ -160,7 +160,8 @@ private fun MoltenMapsRoot(
             if (state.activeTab != AppTab.MAP && !state.isNavigating) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+                    color = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                 ) {
                     when (state.activeTab) {
                         AppTab.ROUTE -> RoutePlanningScreen(
@@ -356,7 +357,8 @@ private fun MapHudOverlay(
         ) {
             Surface(
                 shape = RoundedCornerShape(MoltenRadii.SearchCapsule),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 tonalElevation = 4.dp,
                 shadowElevation = 4.dp,
                 modifier = Modifier
@@ -396,7 +398,8 @@ private fun MapHudOverlay(
                 PlaceCategory.entries.take(6).forEach { cat ->
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
                         shadowElevation = 2.dp,
                         modifier = Modifier
                             .clip(CircleShape)
@@ -450,7 +453,8 @@ private fun MapHudOverlay(
         if (!selectedPlaceVisible) {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.88f),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .navigationBarsPadding()

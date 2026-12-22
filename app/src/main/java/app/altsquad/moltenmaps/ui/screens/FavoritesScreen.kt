@@ -106,6 +106,7 @@ fun FavoritesScreen(
                 Text(
                     text = "Избранное",
                     style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
                 FilledTonalButton(
@@ -150,7 +151,8 @@ fun FavoritesScreen(
         item {
             Surface(
                 shape = RoundedCornerShape(24.dp),
-                color = if (isRecordingTrack) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
+                color = if (isRecordingTrack) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = if (isRecordingTrack) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -169,7 +171,7 @@ fun FavoritesScreen(
                         Icon(
                             imageVector = if (isRecordingTrack) Icons.Rounded.Stop else Icons.Rounded.FiberManualRecord,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = if (isRecordingTrack) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(22.dp),
                         )
                     }
@@ -178,7 +180,7 @@ fun FavoritesScreen(
                         Text(
                             text = if (isRecordingTrack) "Идёт запись трека" else "Запись GPS-трека",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = if (isRecordingTrack) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = if (isRecordingTrack) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = if (isRecordingTrack) {
@@ -187,7 +189,7 @@ fun FavoritesScreen(
                                 "Сохранение маршрута в формате GPX"
                             },
                             style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
-                            color = (if (isRecordingTrack) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onPrimaryContainer).copy(alpha = 0.85f),
+                            color = if (isRecordingTrack) MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     Button(
@@ -221,7 +223,8 @@ fun FavoritesScreen(
 
                     Surface(
                         shape = shape,
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(shape)
@@ -242,7 +245,7 @@ fun FavoritesScreen(
                                 )
                                 Spacer(Modifier.width(14.dp))
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(folder.name, style = MaterialTheme.typography.titleMedium)
+                                    Text(folder.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                                     Text(
                                         text = "${folder.placeIds.size} мест · ${folder.trackNames.size} треков",
                                         style = MaterialTheme.typography.bodyMedium,
@@ -289,7 +292,7 @@ fun FavoritesScreen(
                                                 Icon(Icons.Rounded.Bookmark, null, tint = Color(folder.colorHex), modifier = Modifier.size(18.dp))
                                                 Spacer(Modifier.width(10.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text(place.name, style = MaterialTheme.typography.bodyLarge)
+                                                    Text(place.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                                                     Text(place.address, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                             }
@@ -317,7 +320,8 @@ fun FavoritesScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(24.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
@@ -332,7 +336,8 @@ fun FavoritesScreen(
             itemsIndexed(tracks, key = { _, t -> t.id }) { idx, track ->
                 Surface(
                     shape = segmentedShape(idx, tracks.size),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
@@ -343,19 +348,19 @@ fun FavoritesScreen(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.tertiaryContainer),
+                                .background(MaterialTheme.colorScheme.secondaryContainer),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 Icons.Rounded.Route,
                                 null,
-                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(track.name, style = MaterialTheme.typography.titleMedium)
+                            Text(track.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                             Text(
                                 text = "${formatDistance(track.distanceMeters, metricUnits)} · ${formatDuration(track.durationSeconds)} · +${track.ascentMeters} м",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),

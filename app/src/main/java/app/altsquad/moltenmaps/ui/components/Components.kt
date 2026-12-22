@@ -114,7 +114,8 @@ fun MoltenSegmentedSection(
             }
             Surface(
                 shape = shape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(shape)
@@ -192,9 +193,10 @@ fun MoltenFloatingNavBar(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(MoltenRadii.FloatingNavCapsule),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.96f),
-        tonalElevation = 3.dp,
-        shadowElevation = 4.dp,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = 0.dp,
+        shadowElevation = 8.dp,
     ) {
         Row(
             modifier = Modifier
@@ -206,12 +208,12 @@ fun MoltenFloatingNavBar(
             AppTab.entries.forEach { tab ->
                 val selected = tab == activeTab
                 val bg by animateColorAsState(
-                    targetValue = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    targetValue = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
                     animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
                     label = "navBg",
                 )
                 val fg by animateColorAsState(
-                    targetValue = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    targetValue = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
                     label = "navFg",
                 )

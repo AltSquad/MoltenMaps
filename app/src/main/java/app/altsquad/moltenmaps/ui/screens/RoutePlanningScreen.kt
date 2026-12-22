@@ -81,14 +81,15 @@ fun RoutePlanningScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Маршрут", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 4.dp))
+            Text("Маршрут", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = 4.dp))
         }
 
         item {
             // Mode selector
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -133,7 +134,8 @@ fun RoutePlanningScreen(
             // Origin / stops / destination card
             Surface(
                 shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -228,7 +230,8 @@ fun RoutePlanningScreen(
             itemsIndexed(route.steps) { idx, step ->
                 Surface(
                     shape = segmentedShape(idx, route.steps.size),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(segmentedShape(idx, route.steps.size))
@@ -250,7 +253,8 @@ fun RoutePlanningScreen(
             itemsIndexed(places.take(5)) { idx, place ->
                 Surface(
                     shape = segmentedShape(idx, 5),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(segmentedShape(idx, 5))

@@ -67,7 +67,7 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding(),
-        contentPadding = PaddingValues(top = 12.dp, bottom = 104.dp),
+        contentPadding = PaddingValues(top = 12.dp, bottom = 112.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
@@ -80,9 +80,9 @@ fun SettingsScreen(
                 MoltenLogoPlaceholder(size = 40.dp)
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    Text("Настройки", style = MaterialTheme.typography.headlineSmall)
+                    Text("Настройки", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
                     Text(
-                        "MoltenMaps · Clean-room MD3 Expressive",
+                        "MoltenMaps · v0.1.0",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
