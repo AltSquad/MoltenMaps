@@ -114,7 +114,7 @@ private fun MoltenMapsRoot(
     MoltenMapsTheme(
         darkTheme = darkTheme,
         dynamicColor = state.settings.monetEnabled,
-        amoled = state.settings.amoledMode,
+        amoledMode = state.settings.amoledMode,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // Persistent full-bleed map layer
